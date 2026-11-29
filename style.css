@@ -1,0 +1,240 @@
+
+/* ОБЩИЕ СТИЛИ */
+ 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #fce4ec, #fff1e6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+/* ОТКРЫТКА */
+
+.card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 600px;
+    background: #fffaf7;
+    border-radius: 30px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px #d9a5b5;
+    overflow: hidden;
+    animation: appear 1s;
+}
+
+/* ДЕКОРАТИВНЫЕ КРУГИ */
+
+.card::before,
+.card::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.6;
+}
+
+.card::before {
+    width: 180px;
+    height: 180px;
+    background: #f9d6e1;
+    top: -100px;
+    left: -80px;
+}
+
+.card::after {
+    width: 150px;
+    height: 150px;
+    background: #fce0d2;
+    bottom: -90px;
+    right: -70px;
+}
+
+/* ЦВЕТЫ И ЗАГОЛОВКИ */
+
+.flowers {
+    font-size: 55px;
+    margin-bottom: 20px;
+    animation: flowerMove 3s infinite;
+}
+
+.label {
+    display: inline-block;
+    background: #f9e0e8;
+    color: #b65c7b;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #b65c7b;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #98717e;
+    font-size: 19px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* РАЗДЕЛИТЕЛЬ */
+
+.divider {
+    width: 100px;
+    height: 3px;
+    background: #e8a4b9;
+    margin: 25px auto;
+}
+
+/* ПОЗДРАВЛЕНИЕ */
+
+.message {
+    display: none;
+    background: #fff0f3;
+    padding: 25px;
+    border-radius: 20px;
+    margin: 25px 0;
+    animation: messageAppear 0.8s;
+}
+
+.message h2 {
+    color: #bd6685;
+    margin-bottom: 15px;
+}
+
+.message p {
+    color: #85616f;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.signature {
+    color: #bd6685;
+    font-size: 23px;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+/* КНОПКА */
+
+button {
+    background: #df83a1;
+    color: white;
+    border: none;
+    padding: 16px 30px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #bd597c;
+    transform: scale(1.05);
+}
+
+/* ПОДПИСЬ */
+
+.footer {
+    color: #c18a9e;
+    font-size: 14px;
+    margin-top: 30px;
+}
+
+/* АНИМАЦИЯ СЕРДЕЧЕК */
+
+.hearts {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+}
+
+.hearts span {
+    position: absolute;
+    top: -30px;
+    font-size: 25px;
+    animation: fall 6s linear infinite;
+}
+
+/* ВСЕ АНИМАЦИИ */
+
+@keyframes fall {
+    from {
+        top: -30px;
+    }
+
+    to {
+        top: 100%;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flowerMove {
+    0%, 100% {
+        transform: rotate(-5deg);
+    }
+
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ДЛЯ ТЕЛЕФОНОВ */
+
+@media (max-width: 500px) {
+    .card {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .flowers {
+        font-size: 40px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+}
